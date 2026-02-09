@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picnic & Games | Fun Zone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* ========== GLOBAL ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4fffb;
+    color: #222;
+}
+
+/* ========== NAVBAR ========== */
+.header {
+    background: linear-gradient(135deg, #0f2027, #2ecc71);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav {
+    max-width: 1400px;
+    margin: auto;
+    padding: 22px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.logo .highlight {
+    color: #f1c40f;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+/* ========== HERO ========== */
+.hero {
+    max-width: 1400px;
+    margin: auto;
+    padding: 110px 40px;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.hero img {
+    max-width: 600px;
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #16a085, #2ecc71);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    margin: 30px 0 40px;
+    font-size: 20px;
+    color: #555;
+}
+
+.btn {
+    background: linear-gradient(135deg, #f1c40f, #e67e22);
+    color: #000;
+    padding: 18px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* ========== SECTIONS ========== */
+.section {
+    padding: 110px 40px;
+}
+
+.dark {
+    background: linear-gradient(135deg, #0f2027, #203a43);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 70px;
+}
+
+.light-text {
+    color: #fff;
+}
+
+/* ========== CARDS ========== */
+.grid {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 45px;
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.03);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 22px;
+}
+
+.card h3 {
+    margin: 20px 0 12px;
+    font-size: 24px;
+    color: #16a085;
+}
+
+.card.glow {
+    box-shadow: 0 0 30px rgba(46, 204, 113, 0.6);
+}
+
+/* ========== CONTACT ========== */
+.contact-form {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 18px;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: #0f2027;
+    color: #fff;
+    text-align: center;
+    padding: 35px;
+    font-size: 15px;
+}
+
+/* ========== ANIMATIONS ========== */
+.animate-left { animation: left 1.2s ease; }
+.animate-up { animation: up 1.2s ease; }
+
+@keyframes left {
+    from { transform: translateX(-80px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes up {
+    from { transform: translateY(80px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+/* ===== CONTACT SECTION ===== */
+.contact-section{
+    padding:100px 20px;
+    background: linear-gradient(120deg,#f2fffb,#ffffff);
+    text-align:center;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.contact-title{
+    font-size:38px;
+    font-weight:800;
+    margin-bottom:10px;
+    color:#222;
+}
+
+.contact-subtitle{
+    font-size:16px;
+    margin-bottom:40px;
+    color:#555;
+}
+
+/* FORM */
+.contact-form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* INPUT & TEXTAREA */
+.contact-form input,
+.contact-form textarea{
+    padding:16px 18px;
+    border-radius:14px;
+    border:none;
+    outline:none;
+    font-size:15px;
+    background: rgba(0,0,0,0.1); /* Slightly darker for placeholder visibility */
+    color:#000; /* Text color */
+    transition:.3s ease;
+}
+
+/* PLACEHOLDER COLOR FIX */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+    color: rgba(0,0,0,0.6); /* Clearly visible placeholder */
+    font-weight:500;
+}
+
+/* INPUT FOCUS EFFECT */
+.contact-form input:focus,
+.contact-form textarea:focus{
+    background: rgba(0,0,0,0.15);
+    box-shadow: 0 0 8px rgba(0,180,230,0.5);
+}
+
+/* BUTTON */
+.contact-form .btn{
+    padding:16px 50px;
+    border-radius:50px;
+    background: linear-gradient(135deg,#00e6b8,#00b4ff);
+    font-weight:700;
+    color:#001;
+    border:none;
+    cursor:pointer;
+    transition:.3s ease;
+    align-self:center;
+}
+
+.contact-form .btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 35px rgba(0,230,180,0.5);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .contact-form{
+        padding:22px;
+    }
+    .contact-form .btn{
+        width:100%;
+    }
+}
+
+</style>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <span>🎮</span> Picnic<span class="highlight">Games</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#indoor games">Indoor games</a></li>
+            <li><a href="#outdoor games">Outdoor games</a></li>
+            <li><a href="#small gateways">Small gateways</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+    <div class="hero-text animate-left">
+        <h1>Ultimate Picnic & Gaming Experience</h1>
+        <p>Where nature meets fun. Enjoy picnics, outdoor games, indoor games and unforgettable moments.</p>
+        
+    </div>
+    <img src="https://images.pexels.com/photos/8859987/pexels-photo-8859987.jpeg?_gl=1*1y3rplg*_ga*OTg4NDY4NzU3LjE3Njc4ODk1MjA.*_ga_8JE65Q40S6*czE3NjgyOTA5NzkkbzIkZzEkdDE3NjgyOTEwMjAkajE5JGwwJGgw" alt="Gaming Picnic">
+</section>
+
+<!-- ========== PICNIC ========== -->
+<section class="section" id="indoor games">
+    <h2 class="section-title">Indoor Games Ideas</h2>
+    <div class="grid">
+        <div class="card animate-up">
+            <img src="data:image/jpeg;base64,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">
+            <h3>For KIDS</h3>
+            <p>To play puzzle games, start by understanding the basic objective (match, arrange, connect) and then use strategies like sorting pieces, focusing on small sections with clear patterns.</p>
+        </div>
+        <div class="card animate-up">
+            <img src="https://i.pinimg.com/1200x/6b/a5/da/6ba5daa1210b3c43eeba5d9a2b28c9f7.jpg"> 
+            <h3>For FEMALES</h3>
+            <p>To play Monopoly, players roll dice to move around the board, buying unowned properties, collecting rent from opponents, and developing properties with houses/hotels to bankrupt others.</p>
+        </div>
+        <div class="card animate-up">
+            <img src="https://i.pinimg.com/1200x/4b/8d/3d/4b8d3d0cf023db293d58563eee47afd6.jpg">
+            <h3>For MALES</h3>
+        </p>To play table tennis, serve by tossing the ball up and hitting it so it bounces on your side then the opponent's, alternate serves every two points, and rally by hitting the ball over the net after one bounce on your side, </p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== GAMES ========== -->
+<section class="section dark" id="outdoor games">
+    <h2 class="section-title light-text">Outdoor Games Ideas</h2>
+    <div class="grid">
+        <div class="card glow animate-up">
+            <img src="https://i.pinimg.com/1200x/e2/f6/47/e2f6477771a64552366bae62c68364b5.jpg">
+            <h3>For Kids</h3>
+            <p>To play hide and seek, one person counts (the seeker) while others hide within a set area, then the seeker searches, and the first found often becomes the next seeker, with variations like "home base" for safety.</p>
+        </div>
+        <div class="card glow animate-up">
+            <img src="https://i.pinimg.com/736x/71/fc/1d/71fc1dbfdd4a5468d51e9dc34209c0d2.jpg">
+            <h3>⚽ For MALES</h3>
+            <p>To play football (soccer), master core skills like passing, dribbling, shooting, and ball control by practicing with your feet and chest; understand basic rules (11 players, two halves, scoring in net);</p>
+        </div>
+        <div class="card glow animate-up">
+            <img src="https://i.pinimg.com/1200x/33/f2/e2/33f2e2fd9ab76f24400388d10fdd3da1.jpg">
+            <h3>🧠 For FEMALES</h3>
+            <p>To play badminton, you hit a shuttlecock over a net with a racket, aiming to land it in the opponent's court, with points scored on every rally until one side reaches 21 points (win by two).</p>
+        </div>
+    </div>
+</section>
+
+<!-- PICNIC -->
+<section class="section" id="small gateways">
+    <div class="container">
+        <h2 class="title">Small Gateways Ideas</h2>
+        <div class="grid">
+            <div class="card glass animate-up">
+                <img src="https://i.pinimg.com/736x/9c/6e/87/9c6e87d0ebc5c665b67931eb1c40f634.jpg">
+                <h3>Manora Island</h3>
+                <p>A quick ferry from Kemari for peaceful beaches, colonial history, fresh seafood, and lighthouse views.</p>
+            </div>
+            <div class="card glass animate-up">
+                <img src="https://i.pinimg.com/736x/5c/66/01/5c66017b670ead53c1c96447383f1dbb.jpg">
+                <h3>Staycation/Farmhouse</h3>
+                <p>Look for rentals in areas like Gharo or near beaches for private pool and BBQ experiences for a night or two. </p>
+            </div>
+            
+                <h3>Other small gateways Ideas</h3>
+                <h4>Mubarak Village & Churna Island: Great for boat trips, snorkeling, diving, and enjoying pristine beaches away from city crowds, with local seafood.<br>
+Sonmiani Beach: A less crowded beach option just outside the city. </h4>
+                
+            
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2 class="contact-title">Contact Us</h2>
+        <p class="contact-subtitle">Have a question or want to know about any picnic event? Send us a message!</p>
+
+        <form class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </div>
+</section>
+<!-- Google Map Embed -->
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.895217492523!2d67.02716997224425!3d24.867428086675545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e6b1566c46f%3A0x65318f4eb62c7aa8!2sAptech%20Learning%20Garden%20Center!5e0!3m2!1sen!2s!4v1768296806439!5m2!1sen!2s" width="1200vh" height="400vh" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>"
+        
+    </iframe>
+</section>
+<br>
+<br>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+    <p>© 2026 PicnicGames | Designed for Fun 🎮</p>
+</footer>
+
+</body>
+</html>
